@@ -27,7 +27,7 @@ Add this **once** per page, preferably in `<head>`:
 - There is no npm package and nothing to install. The only project-specific file is `ace-web-component.js`; it can be used from the URL above or copied into the project and referenced locally.
 - `data-main-ace` may point to any publicly available Ace build. Use the cdnjs URL above by default; the user will change it by hand if they want something else. Known alternatives:
   - `https://cdn.jsdelivr.net/npm/ace-builds@1.43.4/src-min-noconflict/ace.js`
-  - `https://stopsopa.github.io/ace-editor-webcomponent/noprettier/ace/ace-builds-1.43.4/src-min-noconflict/ace.js`
+  - `https://stopsopa.github.io/ace-editor-webcomponent/cdn/ace/src-min-noconflict/ace.js`
 - Do not add a separate `<script>` for Ace itself, and do not repeat the tag above per editor. If Ace is already on the page (`window.ace`), the component uses it and does not load it again.
 - With a bundler (no script tag to carry `data-main-ace`), import the module and call the exported `setDataMainAce(url)` before any `<ace-editor>` is connected to the DOM. `setDataMainAce` wins over the attribute.
 

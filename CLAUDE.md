@@ -231,11 +231,7 @@ The full description is in [ace-editor-web-component/SKILL.md](ace-editor-web-co
 ### Basic Usage
 
 ```html
-<script
-  type="module"
-  src="/ace-web-component.js"
-  data-main-ace="/noprettier/ace/ace-builds-1.43.4/src-min-noconflict/ace.js"
-></script>
+<script type="module" src="/ace-web-component.js" data-main-ace="/cdn/ace/src-min-noconflict/ace.js"></script>
 
 <ace-editor lang="javascript" name="code">
   <script type="ace">
@@ -343,7 +339,7 @@ Each lesson should include relevant MDN links in a "Further Reading" section. Co
 
 1. Download new version from https://github.com/ajaxorg/ace-builds/releases
 2. Extract to `/noprettier/ace/ace-builds-X.Y.Z/` and add a line to `/noprettier/ace/log.md`
-3. Update the paths in `learning/008_ace_async_loader/index.html` and `dynamic.html`
+3. Update the path in `hardlink.md` and run `xx hardlink` (or `xx build`): `/cdn/ace` is a symlink to that directory, the demo pages load Ace from `/cdn/ace/src-min-noconflict/ace.js`, so they don't change. The link is gitignored: after a fresh clone run `xx hardlink` too, the GitHub Pages pipeline (`.github/workflows/pages.yml`) does it before the release
 4. Update the version in `ace-editor-web-component/SKILL.md`, `ace-editor/src/App.tsx` and in this file
 5. Test both pages of lesson 008
 

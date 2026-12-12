@@ -1,5 +1,5 @@
 // ace-web-component.js - <ace-editor> web component, loads the Ace Editor library only once per page
-// use: <script type="module" src="./ace-web-component.js" data-main-ace="/noprettier/ace/ace-builds-[version]/src-min-noconflict/ace.js"></script>
+// use: <script type="module" src="./ace-web-component.js" data-main-ace="/cdn/ace/src-min-noconflict/ace.js"></script>
 // debug logs: add data-debug to the script tag above, or set window.ACE_WEB_COMPONENT_DEBUG = true
 
 let dataMainAce;

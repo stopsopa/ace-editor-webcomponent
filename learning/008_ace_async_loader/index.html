@@ -293,7 +293,7 @@ print("Hello!")
           // NOTE: Use "data-main-ace" - Ace reads data-ace-* attributes of script tags as its own config,
           // so names starting with "data-ace-" are avoided
           // Relative path, so it works also when the site is served from a subdirectory (GitHub Pages)
-          script.setAttribute("data-main-ace", "../../noprettier/ace/ace-builds-1.43.4/src-min-noconflict/ace.js");
+          script.setAttribute("data-main-ace", "../../cdn/ace/src-min-noconflict/ace.js");
 
           // Wait for script to load
           await new Promise((resolve, reject) => {
