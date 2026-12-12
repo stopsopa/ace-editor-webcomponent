@@ -1,0 +1,54 @@
+name: pages
+
+# Releases the repository to GitHub Pages.
+# Needs: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+# (with "Deploy from a branch" the links from hardlink.md, like /cdn/ace, would not exist on the page)
+
+on:
+  push:
+    branches: [main]
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one release at a time, the one in progress is allowed to finish
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # node version taken from .tool-versions: it has to run TypeScript directly (hardlink.ts)
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .tool-versions
+
+      # creates links listed in hardlink.md (e.g. /cdn/ace), they are gitignored so they don't exist after checkout.
+      # upload-pages-artifact dereferences symlinks: on the page /cdn/ace is a regular directory
+      - name: hardlink.ts
+        run: NODE_OPTIONS= node bash/hardlink/hardlink.ts hardlink.md
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  github-pages:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

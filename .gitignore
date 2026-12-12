@@ -3,3 +3,8 @@ node_modules/
 *.log
 .env.local
 .claude/settings.local.json
+/__linked/
+
+# hardlink.ts vvv
+cdn/ace
+# hardlink.ts ^^^
